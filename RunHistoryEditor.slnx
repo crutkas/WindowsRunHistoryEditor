@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RunHistoryEditor.Core/RunHistoryEditor.Core.csproj" />
+    <Project Path="src/RunHistoryEditor.Tui/RunHistoryEditor.Tui.csproj" />
+    <Project Path="src/RunHistoryEditor.UI/RunHistoryEditor.UI.csproj">
+      <Platform Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RunHistoryEditor.Core.Tests/RunHistoryEditor.Core.Tests.csproj" />
+  </Folder>
+</Solution>
