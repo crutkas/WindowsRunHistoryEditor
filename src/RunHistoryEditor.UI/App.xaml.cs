@@ -17,7 +17,7 @@ public partial class App : Application
     {
         var isDemo = Environment.GetCommandLineArgs().Contains("--demo");
         IRunMruStore store = isDemo ? InMemoryRunMruStore.CreateDemo() : new RegistryRunMruStore();
-        _window = new MainWindow(new RunHistory(store));
+        _window = new MainWindow(new RunHistory(store), isDemo);
         _window.Activate();
     }
 }

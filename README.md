@@ -11,12 +11,15 @@ View, add, edit, reorder and delete the entries in the Windows Run dialog (Win+R
 ## Build and run (Windows, .NET 11 SDK)
 
 ```powershell
-dotnet run --project src/RunHistoryEditor.UI -p:Platform=x64
-dotnet run --project src/RunHistoryEditor.Tui
-dotnet test --project tests/RunHistoryEditor.Core.Tests
+dotnet build .\src\RunHistoryEditor.UI -p:Platform=x64
+dotnet run --project .\src\RunHistoryEditor.UI -p:Platform=x64 -- --demo
+dotnet run --project .\src\RunHistoryEditor.Tui -- --demo
+dotnet test --project .\tests\RunHistoryEditor.Core.Tests
 ```
 
-For Arm64, use `-p:Platform=ARM64`. To try either app without touching the registry, add `-- --demo`.
+For Arm64, use `-p:Platform=ARM64`. Run the TUI in Windows Terminal.
+Both examples use `--demo`: loading and saving use only in-memory sample data, never the registry.
+Demo changes last until the app exits. Omit `-- --demo` only when you want to edit your actual Run history.
 
 ## How it works
 
