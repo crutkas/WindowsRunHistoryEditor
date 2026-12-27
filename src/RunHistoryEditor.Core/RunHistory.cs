@@ -86,11 +86,10 @@ public sealed class RunHistory(IRunMruStore store)
         var next = _entries.ToArray();
 
         // Without a suffix, a command that itself ends in "\1" would be misread on the next load.
-        next[index] = entry with
-        {
-            Command = command.Trim(),
-            Suffix = entry.Suffix.Length > 0 ? entry.Suffix : RunEntry.DefaultSuffix,
-        };
+        next[index] = new RunEntry(
+            command.Trim(),
+            entry.Suffix.Length > 0 ? entry.Suffix : RunEntry.DefaultSuffix,
+            entry.Slot);
         Apply(next);
     }
 

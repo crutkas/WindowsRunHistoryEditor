@@ -24,10 +24,16 @@ public sealed partial class MainWindow : Window
     private bool _dialogOpen;
     private bool _closeConfirmed;
 
-    public MainWindow(RunHistory history)
+    public MainWindow(RunHistory history, bool isDemo = false)
     {
         _history = history;
         InitializeComponent();
+
+        if (isDemo)
+        {
+            Title = "Run history (demo)";
+            AppTitleBar.Title = Title;
+        }
 
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);

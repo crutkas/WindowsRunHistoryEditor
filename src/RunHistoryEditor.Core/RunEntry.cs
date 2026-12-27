@@ -4,11 +4,24 @@
 
 namespace RunHistoryEditor.Core;
 
-/// <param name="Suffix">The backslash and show-command digit Explorer appends to each stored command.</param>
-/// <param name="Slot">The registry value name (a-z), or null until the entry is first saved.</param>
-public sealed record RunEntry(string Command, string Suffix, char? Slot)
+public sealed record RunEntry
 {
     public const string DefaultSuffix = "\\1";
+
+    public RunEntry(string Command, string Suffix, char? Slot)
+    {
+        this.Command = Command;
+        this.Suffix = Suffix;
+        this.Slot = Slot;
+    }
+
+    public string Command { get; }
+
+    /// <summary>The backslash and show-command digit Explorer appends to each stored command.</summary>
+    public string Suffix { get; }
+
+    /// <summary>The registry value name (a-z), or null until the entry is first saved.</summary>
+    public char? Slot { get; }
 
     public override string ToString() => Command;
 
